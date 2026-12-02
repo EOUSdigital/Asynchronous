@@ -1371,6 +1371,14 @@ xhttp.send();
 //  === is strict equality. It compares both value and type, without type conversion.
 
 
+//TODO  Module 10, Lesson 11 — Callback Hell
+
+//* Many functions are provided by JavaScript host environments that allow you to schedule asynchronous actions. In other words, actions that we initiate now, but they finish later.
+
+
+
+
+
 
 
 
