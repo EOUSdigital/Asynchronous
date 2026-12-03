@@ -1373,13 +1373,23 @@ xhttp.send();
 
 //TODO  Module 10, Lesson 11 — Callback Hell
 
-//* Many functions are provided by JavaScript host environments that allow you to schedule asynchronous actions. In other words, actions that we initiate now, but they finish later.
+// Many functions are provided by JavaScript host environments that allow us to schedule asynchronous actions. In other words, actions that we initiate now, but they finish later.
 
+//* Callback in callback
+//  How can we load two scripts sequentially: the first one, and then the second one after it?
+//  The natural solution would be to put the second loadScript call inside the callback.
 
+//* Handling errors
+//  What if the script loading fails? The callback should be able to react on that.
 
+//* Pyramid of Doom
+//  At first glance, it looks like a viable approach to asynchronous coding. And indeed it is. For one or maybe two nested calls it looks fine.
+//  But for multiple asynchronous actions that follow one after another.
 
-
-
+//  In the code:
+//  1. We load 1.js, then if there’s no error…
+//  2. We load 2.js, then if there’s no error…
+//  3. We load 3.js, then if there’s no error – do something else (*).
 
 
 
