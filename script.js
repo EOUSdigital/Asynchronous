@@ -1391,8 +1391,10 @@ xhttp.send();
 //  2. We load 2.js, then if there’s no error…
 //  3. We load 3.js, then if there’s no error – do something else (*).
 
-
-
+//* The important distinction for this lesson is:
+//  - Passing a callback describes how a function is given to another function.
+//  - Nesting a callback describes where that function appears in the code.
+//? A callback can be both passed and nested at the same time.
 
 
 
