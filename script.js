@@ -204,7 +204,7 @@ greet();
 
 //  Our goal in this lesson is to understand how JavaScript can arrange for work to happen later without blocking the rest of the code from running.
 
-//* 1. Start with what you already know
+//* 1. Start with what we already know
 //  Consider this code:
 
 console.log("A");
@@ -489,7 +489,7 @@ clearInterval(intervalId);
 //  Start or schedule                   Stop or cancel
 //  setTimeout()                        clearTimeout()
 //  setInterval()                       clearInterval()
-//  Each pair has a different purpose. Use the matching cancellation function for the timer you've created.
+//  Each pair has a different purpose. Use the matching cancellation function for the timer we have created.
 
 //? Exercise
 
@@ -648,7 +648,7 @@ processUser(greet);
 //  The output is Hello, Alex.
 
 
-//* Let's consolidate what you've learned
+//* Let's consolidate what we have learned
 
 function greet(name) {
     console.log("Hello, " + name);
@@ -720,7 +720,7 @@ doSomething(sayHello);
 //  3. The sayHello function runs immediately during the execution of doSomething because it is not scheduled to run later. Does not have setup a setTimeout() that schedule a callback to run once or a setInterval() that schedule a callback to run repeatedly, at the specified interval. 
 
 
-//* Can you predict the difference?
+//* Can we predict the difference?
 
 function sayHello() {
     console.log("Hello!");
@@ -939,7 +939,7 @@ processNumber(double);
 //  5. console.log(result) prints 12.
 
 
-//* Next challenge: Can you trace a different return value?
+//* Next challenge: Can we trace a different return value?
 
 function addFive(number) {
     return number + 5;
@@ -1070,14 +1070,14 @@ console.log("Welcome!");
 //  Your original answer had the first two messages in the wrong order. Your second explanation was close, but the reason isn't that sayGoodbye waits for greetUser to complete alone. It waits for the timer delay to expire and for JavaScript to be able to process the callback.
 
 //  One thing to take away
-//  You do not need to answer another question about this example yet. First, make sure this sequence makes sense:
+//  We do not need to answer another question about this example yet. First, make sure this sequence makes sense:
 
 //! greetUser starts → prints the greeting → schedules the callback → finishes → prints Welcome! → the timer callback prints Goodbye!.
 
 
 //* Our next step: build something
 
-//  Imagine you are building a simple notification system. One function performs an action, then calls another function to report that the action has finished.
+//  Imagine we are building a simple notification system. One function performs an action, then calls another function to report that the action has finished.
 
 //  Pseudocode
 //  1. I must create a notification system.
@@ -1216,7 +1216,7 @@ completeAction(performAction, "Time to practise coding!");
 //  The response body contains the information returned by the server.
 
 //? 4. HTTP versus HTTPS
-//  You will commonly see two protocols in website addresses:
+//  We will commonly see two protocols in website addresses:
 //  - HTTP
 //  - HTTPS
 //  HTTPS means HTTP Secure.
@@ -1229,14 +1229,14 @@ completeAction(performAction, "Time to practise coding!");
 //  5. How does this connect to JavaScript?
 //  This is where our current module becomes particularly interesting.
 
-//  Imagine that you are building a website that displays jokes.
-//  You do not want to write every joke directly into your JavaScript code. Instead, you want your application to request a joke from an external server.
+//  Imagine that we are building a website that displays jokes.
+//  We do not want to write every joke directly into your JavaScript code. Instead, we want your application to request a joke from an external server.
 
 
 //TODO  Lesson 08 — DevTools Network Tab
 
 //? Why the Network tab matters
-//  When a website loads, it often makes requests to servers for information and resources. The browser's Network tab lets you inspect those requests and see what happens between the browser (client) and the server.
+//  When a website loads, it often makes requests to servers for information and resources. The browser's Network tab lets we inspect those requests and see what happens between the browser (client) and the server.
 
 //* Opening the Network tab
 //  In Chrome:
@@ -1244,17 +1244,17 @@ completeAction(performAction, "Time to practise coding!");
 //  2. Right-click the page and select Inspect.
 //  3. Select the Network tab.
 //  4. Refresh the page while the Network tab is open.
-//  You should see a list of network requests. Each row represents a request made by the browser.
+//  We should see a list of network requests. Each row represents a request made by the browser.
 
 //* What to look for
 //  For now, concentrate on these four things:
-//  Network detail          What it tells you
+//  Network detail          What it tells us
 //  Name	                The resource or endpoint requested
 //  Status	                Whether the request succeeded or failed (for example, 200 or 404)
 //  Type	                The kind of resource requested
 //  Method	                The HTTP method, such as GET or POST
 
-//* When you select an individual request, DevTools provides more information:
+//* When we select an individual request, DevTools provides more information:
 //  - Headers: Request and response metadata, including the URL, method and status.
 //  - Payload: Data sent with the request, when applicable.
 //  - Preview: A convenient view of the response.
@@ -1272,7 +1272,7 @@ completeAction(performAction, "Time to practise coding!");
 //  AJAX is a technique that allows JavaScript to communicate with a server and update parts of a webpage without reloading the entire page.
 
 //* For example, imagine a webpage displaying a list of products:
-//  1. You click a button to load more products.
+//  1. Click a button to load more products.
 //  2. JavaScript sends a request to a server.
 //  3. The server sends back product information.
 //  4. JavaScript receives the information and updates the product list.
@@ -1297,7 +1297,7 @@ completeAction(performAction, "Time to practise coding!");
 //  4. Listen for the response.
 //  5. Process the returned information.
 
-//* Here is a small example so you can recognise the structure:
+//* Here is a small example so we can recognise the structure:
 
 const xhr = new XMLHttpRequest();
 
@@ -1395,6 +1395,78 @@ xhttp.send();
 //  - Passing a callback describes how a function is given to another function.
 //  - Nesting a callback describes where that function appears in the code.
 //? A callback can be both passed and nested at the same time.
+
+
+//  Example 101101:
+
+function showMessage(name) {
+    console.log("Welcome, " + name);
+}
+
+setTimeout(function() {
+    showMessage("Alex");
+}, 2000);
+
+//  The sequence is:
+//  1. We create a variable called name and assign it "Alex".
+//  2. We pass an anonymous function to setTimeout.
+//  3. After approximately two seconds, that anonymous function runs.
+//  4. It calls showMessage(name), passing the value stored in name.
+//  5. The console displays Welcome, Alex.
+//  We can change the value of name to "Sarah", "John" or another name, and the same function will work.
+
+
+//  Example 101102:
+
+function getUser(callback) {
+    setTimeout(function() {
+        const user = {
+            id: 42,
+            name: "Alex",
+        };
+
+        console.log("User information received");
+
+        callback(user);
+    }, 1000);
+}
+
+function getOrders(userId, callback) {
+    setTimeout(function() {
+        const orders = ["Laptop", "Keyboard", "Mouse"];
+
+        console.log("Orders received for users:", userId);
+
+        callback(orders);
+    }, 1000);
+}
+
+getUser(function(user) {
+    getOrders(user.id, function(orders) {
+        console.log("User:", user.name);
+        console.log("Orders:", orders);
+    });
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
