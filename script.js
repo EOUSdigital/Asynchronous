@@ -1431,12 +1431,17 @@ function getUser(callback) {
     }, 1000);
 }
 
+//? Here:
+//  - getUser(callback) defines a function.
+//  - callback is a parameter that will receive another function.
+//  - callback(user) executes that function and passes the user information to it.
+
 function getOrders(userId, callback) {
     setTimeout(function() {
         const orders = ["Laptop", "Keyboard", "Mouse"];
-
+        
         console.log("Orders received for users:", userId);
-
+        
         callback(orders);
     }, 1000);
 }
@@ -1448,7 +1453,21 @@ getUser(function(user) {
     });
 });
 
+//? Here:
+//  - We call getUser().
+//  - We pass an anonymous function as its argument.
+//  - That anonymous function receives the user object through its parameter user.
+//  - It then calls getOrders() using user.id.
 
+//  What is happening?
+//  1. First operation: getUser() starts and waits approximately one second.
+//  2. First callback: The user information becomes available and is passed to the callback.
+//  3. Second operation: The callback uses user.id to request that user's orders.
+//  4. Second callback: Once the orders are available, they are displayed alongside the user's name.
+//  The important detail is that we cannot request the user's orders until we have received the user information and obtained their ID.
+//  This is a genuine dependency between two asynchronous operations.
+
+//! When an asynchronous operation produces information required by the next operation, we place the next operation inside the callback which receives that information.
 
 
 
