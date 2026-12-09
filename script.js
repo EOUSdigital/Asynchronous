@@ -559,7 +559,7 @@ const intervalId = setInterval(() => {
 //  - Timer delays are approximate, and callbacks don’t interrupt synchronous JavaScript execution.
 
 
-//TODO  Next: Lesson 06 — Callbacks
+//TODO  Lesson 06 — Callbacks
 
 //  A callback is a function passed to another function so it can be called later or at an appropriate point during that function’s work.
 
@@ -1233,7 +1233,7 @@ completeAction(performAction, "Time to practise coding!");
 //  We do not want to write every joke directly into your JavaScript code. Instead, we want your application to request a joke from an external server.
 
 
-//TODO  Lesson 08 — DevTools Network Tab
+//TODO  Module 10 - Lesson 08: DevTools Network Tab
 
 //? Why the Network tab matters
 //  When a website loads, it often makes requests to servers for information and resources. The browser's Network tab lets we inspect those requests and see what happens between the browser (client) and the server.
@@ -1262,7 +1262,7 @@ completeAction(performAction, "Time to practise coding!");
 //  - Timing: How long different parts of the request took.
 
 
-//TODO  Module 10, Lesson 09 — AJAX & XHR Object
+//TODO  Module 10 - Lesson 09: AJAX & XHR Object
 
 //? First, what is AJAX?
 //  AJAX stands for Asynchronous JavaScript and XML.
@@ -1371,7 +1371,7 @@ xhttp.send();
 //  === is strict equality. It compares both value and type, without type conversion.
 
 
-//TODO  Module 10, Lesson 11 — Callback Hell
+//TODO  Module 10 - Lesson 11: Callback Hell
 
 // Many functions are provided by JavaScript host environments that allow us to schedule asynchronous actions. In other words, actions that we initiate now, but they finish later.
 
@@ -1522,6 +1522,135 @@ getUser(function(user) {
 //  - getOrderDetails() provides the order status.
 
 //! That is the important distinction: good function organisation does not automatically prevent Callback Hell. The difficulty comes from how we coordinate multiple dependent asynchronous operations.
+
+
+//TODO  Module 10 - Lesson 12: Promises
+
+//  A Promise is a JavaScript object that represents the eventual result of an asynchronous operation.
+
+//  A Promise has three possible states:
+//  - Pending: The operation has not finished.
+//  - Fulfilled: The operation completed successfully.
+//  - Rejected: The operation failed.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
