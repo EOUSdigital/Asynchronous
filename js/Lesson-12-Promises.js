@@ -1,0 +1,284 @@
+"use strict";
+
+//  We do not need to study memory management, garbage collection, or the deeper internals of the JavaScript engine.
+
+//  Synchronous callback: called as part of the current, ongoing execution.
+//  Asynchronous callback: scheduled to run later, such as a setTimeout() callback.
+
+
+//TODO MODULE 10 - LESSON 12: PROMISES
+
+//  Lesson 12 coverage will include:
+//  1. What Promises are and their three states.
+//  2. Creating a Promise with new Promise().
+//  3. Fulfilling a Promise using resolve().
+//  4. Rejecting a Promise using reject().
+//  5. Receiving a fulfilled result using .then().
+//  6. Handling a rejected result using .catch().
+
+//  A Promise is a JavaScript object that represents the eventual result of an asynchronous operation.
+
+//  A Promise has three possible states:
+//  1. Pending: The operation has not finished.
+//  2. Fulfilled: The operation completed successfully.
+//  3. Rejected: The operation failed.
+
+//  A Promise starts as pending and eventually settles as either fulfilled or rejected.
+//  Once settled, its state cannot change.
+
+//  1. CREATING A PROMISE
+
+//  new Promise() creates a Promise object.
+
+//  The executor function (resolve, reject) runs immediately and synchronously.
+//  - resolve() fulfils the Promise.
+//  - reject() rejects the Promise.
+
+const deliveryPromise = new Promise((resolve, reject) => {
+
+    // This message appears immediately.
+    console.log("Executor started");
+
+    // setTimeout schedules its callback to run later.
+    setTimeout(() => {
+
+        console.log("Timer finished");
+
+        // Fulfil the Promise with a result.
+        resolve("Your delivery has been dispatched!");
+
+    }, 2000);
+
+    // This message appears before "Timer finished", without waiting for the two-second timer.
+    console.log("Executor finished");
+
+});
+
+
+//  2. CONTINUING AFTER CREATING THE PROMISE
+
+console.log("Promise created");
+
+//  3. RECEIVING THE PROMISE RESULT WITH .then()
+
+// .then() registers a callback to run when the Promise is fulfilled.
+
+// The message parameter receives the value passed to resolve().
+
+deliveryPromise.then((message) => {
+
+    console.log(message);
+
+})
+
+
+
+//  4. IMPORTANT POINTS TO REMEMBER
+//  - The Promise executor runs immediately.
+//  - setTimeout() schedules its callback for later.
+//  - JavaScript does not wait for the timer to finish.
+//  - The Promise remains pending until resolve() or reject() is called.
+//  - .then() handles the fulfilled result.
+//  - The Promise changes state only once.
+
+//  Verified that:
+//  - Executor started appears immediately when the Promise is created.
+//  - Executor finished appears without waiting for the timer.
+//  - Promise created appears next, confirming that JavaScript continues executing after the Promise constructor returns.
+//  - Timer finished appears after approximately two seconds.
+//  - Your delivery has been dispatched! appears when the Promise is fulfilled and its .then() callback runs.
+
+
+//! Example
+
+const firstPromise = new Promise((resolve, reject) => {
+    resolve(
+        new Promise((innerResolve) => {
+            setTimeout(() => {
+                innerResolve("Delivery dispatched!");
+            }, 2000);
+        })
+    );
+});
+
+//  Here is what happens:
+//  1. firstPromise is created.
+//  2. resolve() receives another Promise.
+//  3. firstPromise adopts the eventual outcome of that inner Promise.
+//  4. firstPromise remains pending while the inner Promise is pending.
+//  5. After approximately two seconds, the inner Promise fulfils.
+//  6. firstPromise fulfils with "Delivery dispatched!".
+
+
+//* .catch()
+
+//? 1. What does .catch() do?
+//  So far, .then() was used to handle a Promise that fulfils successfully.
+
+//  But what happens if the operation fails?
+//  .catch() is used to register a callback that handles a Promise rejection. The callback receives the rejection reason, allowing us to respond appropriately rather than leaving the failure unhandled.
+
+//? 2. The first .catch() example
+//  It was simulated a delivery failure by calling reject() instead of resolve().
+
+const deliveryPromise = new Promise((resolve, reject) => {
+
+    console.log("Delivery request started");
+
+    setTimeout(() => {
+        reject("Delivery could not be dispatched!");
+    }, 2000);
+});
+
+deliveryPromise.then((message)=> {
+    
+    console.log(message);
+    
+    })
+    .catch((error) => {
+        console.log("Delivery error:", error);
+    });
+
+//? 3. What happens?
+//  1. The Promise is created and starts pending.
+//  2. The executor schedules the timer.
+//  3. After approximately two seconds, reject() is called.
+//  4. The Promise becomes rejected.
+//  5. The .then() callback does not run because the Promise was not fulfilled.
+//  6. The .catch() callback runs and receives the rejection reason through its error parameter.
+
+//  Expected console output:
+//  - Delivery request started
+//  - Delivery error: Delivery could not be dispatched!
+
+//  The .catch() does not prevent the failure. It gives us a way to handle it.
+
+//* Important distinctions:
+//  - If the .catch() callback finishes normally, the returned Promise is fulfilled.
+//  - If the .catch() callback throws an error, the returned Promise is rejected.
+
+
+//* Your practice: Delivery Status
+
+//  Create a small delivery Promise with the following requirements:
+//  1. Create a Promise representing a delivery request.
+//  2. Use setTimeout() to simulate the delivery process.
+//  3. If the delivery succeeds, fulfil the Promise with a success message.
+//  4. If the delivery fails, reject the Promise with a failure message.
+//  5. Use .then() to handle the successful outcome.
+//  6. Use .catch() to handle the failed outcome.
+
+//* Pseudocode
+//  START
+//  1. Start the delivery request, creating a promise.
+//  2. Allow the simulated asynchronous operation to complete, using setTimeout().
+//  3. If the delivery succeeds, tell the customer that the order has been dispatched using resolve().
+//  4. Else tell the customer that the order could not be dispatched using reject().
+//  5. The delivery succeeds, resolve() fulfils the Promise with a success message. .then() receives that message and displays it.
+//  6. The delivery fails, reject() rejects the Promise with a failure reason. .catch() receives that reason and displays it.
+//  END
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
