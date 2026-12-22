@@ -170,20 +170,34 @@ deliveryPromise.then((message)=> {
 
 //* Pseudocode
 //  START
-//  1. Start the delivery request, creating a promise.
-//  2. Allow the simulated asynchronous operation to complete, using setTimeout().
-//  3. If the delivery succeeds, tell the customer that the order has been dispatched using resolve().
-//  4. Else tell the customer that the order could not be dispatched using reject().
-//  5. The delivery succeeds, resolve() fulfils the Promise with a success message. .then() receives that message and displays it.
-//  6. The delivery fails, reject() rejects the Promise with a failure reason. .catch() receives that reason and displays it.
+//  1. START: Create a promise and allow the simulated asynchronous operation to complete, using setTimeout().
+//  2. SETTLE: If the action succeeds, tell the user that the process was resolve(), else tell the user that the process could not be completed using reject().
+//  3. HANDLE: If the action succeeds, resolve() will fulfil the Promise with a value. The .then() receives the message, handle the fulfilled result, and displays it. If the delivery fails, reject() will deny the Promise with a reason. The .catch() receives the reason and handle the rejected result.
 //  END
 
 
+deliveryPromise.then(
+    (message) => {
+        console.log("Success:", message);
+    },
+    (error) => {
+        console.log("Failure:", error);
+    }
+);
+
+deliveryPromise
+    .then((message) => {
+        console.log("Success:", message);
+    })
+    .catch((error) => {
+        console.log("Failure:", error);
+    });
 
 
-
-
-
+//* The work can be organised into three stages:
+//  1. Start: Create the Promise and simulate the asynchronous delivery operation.
+//  2. Settle: Use resolve() if delivery succeeds, or reject() if it fails.
+//  3. Handle: Use .then() for success and .catch() for failure.
 
 
 
