@@ -158,7 +158,7 @@ deliveryPromise.then((message)=> {
 //  - If the .catch() callback throws an error, the returned Promise is rejected.
 
 
-//* Your practice: Delivery Status
+//! Your practice: Delivery Status
 
 //  Create a small delivery Promise with the following requirements:
 //  1. Create a Promise representing a delivery request.
@@ -213,11 +213,35 @@ deliveryPromise
 //  3. Handle: Use .then() for success and .catch() for failure.
 
 
+//! Exercise distinguish separate responsibilities
 
+//  1. Operation: Start and simulate an asynchronous task.
 
+const deliveryRequest = new Promise((resolve, reject) => {
+    const deliverySucceeds = true;
+    setTimeout(() => {
+        if (deliverySucceeds) {
+            resolve("Delivery was successful");
+        } else {
+            reject("Delivery was unsuccessful");
+        }
+    }, 3000);
+});
 
+//? A few things to notice:
+//  - new Promise(...) creates the Promise.
+//  - (resolve, reject) => { ... } is the executor function.
+//  - setTimeout() simulates the delay.
+//  - resolve("Delivery was successful") fulfils the Promise when the timer finishes.
+//  - reject("Delivery was unsuccessful") 
 
-
+deliveryRequest
+    .then((message) => {
+        success("Success:", message);
+    })
+    .catch((error) => {
+        failure("Failure:", error);
+    });
 
 
 
