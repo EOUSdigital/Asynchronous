@@ -188,7 +188,6 @@ deliveryPromise.then((message)=> {
 // END
 
 
-
 deliveryPromise.then(
     (message) => {
         console.log("Success:", message);
@@ -217,6 +216,14 @@ deliveryPromise
 
 //  1. Operation: Start and simulate an asynchronous task.
 
+function success(label, message) {
+    console.log(label, message);
+}
+
+function failure(label, error) {
+    console.log(label, error);
+}
+
 const deliveryRequest = new Promise((resolve, reject) => {
     const deliverySucceeds = true;
     setTimeout(() => {
@@ -235,6 +242,7 @@ const deliveryRequest = new Promise((resolve, reject) => {
 //  - resolve("Delivery was successful") fulfils the Promise when the timer finishes.
 //  - reject("Delivery was unsuccessful") 
 
+
 deliveryRequest
     .then((message) => {
         success("Success:", message);
@@ -243,93 +251,21 @@ deliveryRequest
         failure("Failure:", error);
     });
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+//? The code is correctly organised:
+//  1. Function definitions: success() and failure() define reusable instructions.
+//  2. Promise creation: new Promise() creates the asynchronous operation.
+//  3. Outcome simulation: deliverySucceeds provides the information that determines the outcome.
+//  4. Conditional logic: if...else selects the appropriate outcome.
+//  5. Promise settlement: resolve() fulfils the Promise; reject() rejects it.
+//  6. Promise handling: .then() and .catch() handle the respective outcomes.
+//  7. Function calls: success() and failure() display the messages.
+
+//? You have successfully demonstrated:
+//  - Creating and defining your own functions.
+//  - Passing arguments into functions through parameters.
+//  - Creating a Promise.
+//  - Simulating an asynchronous operation with setTimeout().
+//  - Using if...else to determine an outcome.
+//  - Settling a Promise with resolve() or reject().
+//  - Handling the outcome with .then() and .catch().
 
