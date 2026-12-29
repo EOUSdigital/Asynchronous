@@ -8,7 +8,7 @@
 
 //TODO MODULE 10 - LESSON 12: PROMISES
 
-//  Lesson 12 coverage will include:
+//  Coverage will include:
 //  1. What Promises are and their three states.
 //  2. Creating a Promise with new Promise().
 //  3. Fulfilling a Promise using resolve().
