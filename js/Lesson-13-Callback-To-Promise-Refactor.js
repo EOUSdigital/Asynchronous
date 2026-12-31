@@ -25,7 +25,7 @@ function getDelivery(callback) {
 //  - Promise approach: the function returns a Promise representing the operation, which the caller can handle.
 
 
-//? Pseudocode
+//? Plain-English pseudocode describing what the function does.
 //  1. Define a getDelivery function that accepts a callback parameter.
 //  2. Inside the function, schedule an asynchronous operation using setTimeout().
 //  3. After approximately 2,000 milliseconds, invoke the supplied callback.
